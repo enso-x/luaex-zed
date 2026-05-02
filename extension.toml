@@ -1,18 +1,18 @@
-id = "lua"
-name = "Lua"
-description = "Lua support."
-version = "0.1.9"
+id = "luaex"
+name = "LuaEx"
+description = "LuaEx support (extended Lua syntax)."
+version = "0.1.1"
 schema_version = 1
-authors = ["Max Brunsfeld <max@zed.dev>"]
-repository = "https://github.com/zed-extensions/lua"
+authors = ["enso-x <ggsi.anonymous@gmail.com>"]
+repository = "https://github.com/enso-x/luaex-zed"
 
-[language_servers.lua-language-server]
-name = "LuaLS"
-languages = ["Lua", "EmmyLuadoc"]
+[language_servers.luex-language-server]
+name = "LuexLS"
+languages = ["LuaEx"]
 
 [grammars.lua]
-repository = "https://github.com/tree-sitter-grammars/tree-sitter-lua"
-commit = "d76023017f7485eae629cb60d406c7a1ca0f40c9"
+repository = "file://C:/Users/enso-x/Projects/tree-sitter-luaex"
+commit = "08e3bdecc9c83be055bd180c9339406f4102cd4c"
 
 [grammars.emmyluadoc]
 repository = "https://github.com/EmmyLuaLs/tree-sitter-emmyluadoc"

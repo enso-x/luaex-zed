@@ -6,10 +6,12 @@
   "end"
   "for"
   "function"
+  "global"
   "goto"
   "if"
   "in"
   "local"
+  "fn"
   "repeat"
   "return"
   "then"
@@ -40,6 +42,14 @@
   "<"
   ">"
   "="
+  "+="
+  "-="
+  "*="
+  "/="
+  "??"
+  "?."
+  "|>"
+  "=>"
   "&"
   "~"
   "|"
@@ -101,6 +111,13 @@
 (dot_index_expression
   field: (identifier) @property)
 
+(optional_dot_index_expression
+  field: (identifier) @property)
+
+(optional_call_expression
+  name: (optional_dot_index_expression
+    field: (identifier) @function))
+
 (table_constructor
   [
     "{"
@@ -111,11 +128,19 @@
 (parameters
   (identifier) @parameter)
 
+(lambda_expression
+  parameter: (identifier) @parameter)
+
 (function_call
   name: [
     (identifier) @function
     (dot_index_expression
       field: (identifier) @function)
+    (optional_dot_index_expression
+      field: (identifier) @function)
+    (optional_call_expression
+      name: (optional_dot_index_expression
+        field: (identifier) @function))
   ])
 
 (function_declaration

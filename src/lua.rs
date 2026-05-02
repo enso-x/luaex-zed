@@ -22,6 +22,15 @@ impl LuaExtension {
         let settings = LspSettings::for_worktree(language_server_id.as_ref(), worktree);
         let binary = settings.ok().and_then(|settings| settings.binary);
         let args = binary.as_ref().and_then(|binary| binary.arguments.clone());
+        if language_server_id.as_ref() == "luex-language-server" {
+            let path = binary
+                .and_then(|binary| binary.path)
+                .unwrap_or_else(|| {
+                    "C:\\Users\\enso-x\\Projects\\luex-language-server\\bin\\luex-language-server.exe"
+                        .to_string()
+                });
+            return Ok(LuaBinary { path, args });
+        }
         let path = binary
             .and_then(|binary| binary.path)
             .or_else(|| worktree.which("lua-language-server"))

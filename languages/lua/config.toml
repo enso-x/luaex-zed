@@ -1,6 +1,6 @@
-name = "Lua"
+name = "LuaEx"
 grammar = "lua"
-path_suffixes = ["lua"]
+path_suffixes = ["luex"]
 line_comments = ["-- ", "--- "]
 block_comment = ["--[", "]"]
 autoclose_before = ";:.,=}])>"
